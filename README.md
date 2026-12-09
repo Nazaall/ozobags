@@ -60,14 +60,17 @@ This project is built with:
 - shadcn-ui
 - Tailwind CSS
 
-## How can I deploy this project?
+## How do I deploy to ozobags.com?
 
-Simply open [Lovable](https://lovable.dev/projects/9d36d2d4-f9bb-4136-b03d-f8bfcc43cf88) and click on Share -> Publish.
+The site is hosted on cPanel and deployed from this repo.
 
-## Can I connect a custom domain to my Lovable project?
+1. Push your change to `main` (or edit a file on github.com).
+2. Wait for the **Build site** workflow under the repo's **Actions** tab to finish
+   (about a minute). It builds the site and commits the result into `site/`.
+3. In cPanel, open **Git Version Control → Manage → Pull or Deploy**, click
+   **Update from Remote**, then **Deploy HEAD Commit**.
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+The deploy (`.cpanel.yml`) copies `site/` into `public_html`. Do not edit `site/`
+by hand; it is rebuilt on every push. Do not change files directly in
+`public_html` either: the next deploy replaces them. Put images and other files in
+`public/` or `src/assets/` instead.

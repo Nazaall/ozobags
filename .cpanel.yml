@@ -1,9 +1,13 @@
 ---
-# TEMPORARY test config: copies the GitHub-built site/ folder to
-# /home/ozob1/deploy_preview (NOT the live site) so it can be checked.
+# cPanel deploy for ozobags.com.
+# GitHub Actions builds the site into site/ (see .github/workflows/build-site.yml);
+# this only copies site/ into public_html. The server itself does not build,
+# because it runs out of memory running Vite.
+# .well-known (SSL certificate checks), .htaccess and cgi-bin on the server are
+# never touched.
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/ozob1/deploy_preview/
+    - export DEPLOYPATH=/home/ozob1/public_html/
     - test -f site/index.html || exit 1
-    - mkdir -p $DEPLOYPATH
-    - /bin/rsync -a --delete site/ $DEPLOYPATH
+    - ls site/assets/index-*.js >/dev/null 2>&1 || exit 1
+    - /bin/rsync -a --delete --exclude=.well-known --exclude=.htaccess --exclude=cgi-bin site/ $DEPLOYPATH
