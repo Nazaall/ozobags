@@ -6,7 +6,7 @@ deployment:
     - export DEPLOYPATH=/home/ozob1/deploy_preview/
     - source /home/ozob1/nodevenv/repositories/hy-bright-gleam/18/bin/activate || exit 1
     - npm install --no-audit --no-fund || exit 1
-    - npm run build || exit 1
+    - node --no-wasm-trap-handler node_modules/vite/bin/vite.js build || exit 1
     - test -f dist/index.html || exit 1
     - mkdir -p $DEPLOYPATH
     - /bin/rsync -a --delete dist/ $DEPLOYPATH
