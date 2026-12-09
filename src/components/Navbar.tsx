@@ -8,13 +8,16 @@ import ozoLogo from "@/assets/ozo.png";
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
+  // "/#..." links work from every page (e.g. the catalogue) and still just
+  // scroll when already on the homepage.
   const navItems = [
-    { label: "Home", href: "#home" },
-    { label: "Corporate Gifting", href: "#corporate-gifting" },
-    { label: "Manufacturing", href: "#manufacturing" },
-    { label: "Products", href: "#products" },
-    { label: "Clients", href: "#clients" },
-    { label: "Contact Us", href: "#contact" },
+    { label: "Home", href: "/#home" },
+    { label: "Corporate Gifting", href: "/#corporate-gifting" },
+    { label: "Manufacturing", href: "/#manufacturing" },
+    { label: "Products", href: "/#products" },
+    { label: "Catalogue", href: "/catalogue/" },
+    { label: "Clients", href: "/#clients" },
+    { label: "Contact Us", href: "/#contact" },
   ];
 
   return (
@@ -24,7 +27,7 @@ export const Navbar = () => {
           
           {/* LOGO PLACEMENT */}
           <div className="flex items-center">
-            <a href="#home" className="transition-opacity hover:opacity-80">
+            <a href="/#home" className="transition-opacity hover:opacity-80">
               <img 
                 src={ozoLogo} 
                 alt="OZO Bags" 
@@ -34,17 +37,17 @@ export const Navbar = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className="text-foreground hover:text-accent transition-colors font-medium"
+                className="whitespace-nowrap text-foreground hover:text-accent transition-colors font-medium"
               >
                 {item.label}
               </a>
             ))}
-            <a href="#contact">
+            <a href="/#contact">
               <Button variant="default" className="bg-primary hover:bg-primary/90">
                 Request Quote
               </Button>
@@ -53,7 +56,7 @@ export const Navbar = () => {
 
           {/* Mobile menu button */}
           <button
-            className="md:hidden text-foreground"
+            className="lg:hidden text-foreground"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
@@ -63,7 +66,7 @@ export const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden py-4 border-t border-border bg-background max-h-[calc(100vh-4rem)] overflow-y-auto">
+          <div className="lg:hidden py-4 border-t border-border bg-background max-h-[calc(100vh-4rem)] overflow-y-auto">
             {navItems.map((item) => (
               <a
                 key={item.label}
@@ -74,7 +77,7 @@ export const Navbar = () => {
                 {item.label}
               </a>
             ))}
-            <a href="#contact" onClick={() => setIsOpen(false)}>
+            <a href="/#contact" onClick={() => setIsOpen(false)}>
               <Button variant="default" className="w-full mt-4 bg-primary hover:bg-primary/90">
                 Request Quote
               </Button>

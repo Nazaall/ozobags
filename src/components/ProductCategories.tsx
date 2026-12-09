@@ -4,6 +4,7 @@ import officeBagsImage from "@/assets/office-bags-category.jpg";
 import deliveryBagsImage from "@/assets/delivery-bags-category.jpg";
 import laptopBagsImage from "@/assets/laptop-bags-category.jpg";
 import handbagsImage from "@/assets/handbags-category.jpg";
+import { slugify } from "@/lib/catalogue";
 
 const categories = [
   {
@@ -76,9 +77,7 @@ export const ProductCategories = () => {
           {categories.map((category, index) => (
             <a
               key={category.title}
-              href="https://ozobag.com/"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`/catalogue/#${slugify(category.title)}`}
               ref={(el) => (cardRefs.current[index] = el)}
               className={`transform transition-all duration-700 ease-out block ${
                 visibleCards.has(index)

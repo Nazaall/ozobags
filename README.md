@@ -60,6 +60,11 @@ This project is built with:
 - shadcn-ui
 - Tailwind CSS
 
+## How do I add bags to the catalogue?
+
+Upload photos into the `catalogue/` folder (one subfolder per category). See
+[catalogue/README.md](catalogue/README.md), then deploy as below.
+
 ## How do I deploy to ozobags.com?
 
 The site is hosted on cPanel and deployed from this repo.
