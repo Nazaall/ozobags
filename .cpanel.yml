@@ -1,6 +1,12 @@
+---
+# TEMPORARY test config: builds on the server and copies the result to
+# /home/ozob1/deploy_preview (NOT the live site) so the build can be checked.
 deployment:
   tasks:
-    - cd repositories/hy-bright-gleam || exit 1
-    - npm install
-    - npm run build
-    - /bin/rsync -av --delete dist/ /home/ozob1/public_html/
+    - export DEPLOYPATH=/home/ozob1/deploy_preview/
+    - source /home/ozob1/nodevenv/repositories/hy-bright-gleam/18/bin/activate || exit 1
+    - npm install --no-audit --no-fund || exit 1
+    - npm run build || exit 1
+    - test -f dist/index.html || exit 1
+    - mkdir -p $DEPLOYPATH
+    - /bin/rsync -a --delete dist/ $DEPLOYPATH
