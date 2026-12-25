@@ -79,7 +79,7 @@ export const Contact = () => {
                   </div>
                   <div>
                     <div className="font-semibold text-primary mb-1 text-sm md:text-base">Phone</div>
-                    <a href="tel:+1234567890" className="text-muted-foreground hover:text-accent transition-colors text-sm md:text-base">
+                    <a href="tel:+917559886665" className="text-muted-foreground hover:text-accent transition-colors text-sm md:text-base">
                       00 91 755 9886665
                     </a>
                   </div>
