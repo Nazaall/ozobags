@@ -12,6 +12,7 @@ const ALL = "all";
 type ShownItem = CatalogueItem & { category: string };
 
 const categoryFromHash = () => {
+  if (typeof window === "undefined") return ALL; // rendering at build time
   const hash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
   return catalogue.some((c) => c.slug === hash) ? hash : ALL;
 };
