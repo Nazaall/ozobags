@@ -22,7 +22,7 @@ const Catalogue = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    document.title = "Catalogue | OZO Bags";
+    document.title = "B2B Bag Catalogue: Corporate Gifting & Bulk Orders | OZO Bags";
     window.scrollTo(0, 0);
     const onHash = () => setActive(categoryFromHash());
     window.addEventListener("hashchange", onHash);

@@ -15,9 +15,9 @@ const PAGES: { path: string; title?: string; description?: string }[] = [
   { path: "/" },
   {
     path: "/catalogue/",
-    title: "Catalogue | OZO Bags",
+    title: "B2B Bag Catalogue: Corporate Gifting & Bulk Orders | OZO Bags",
     description:
-      "Browse bags OZO manufactures for businesses: corporate gift bags, laptop bags, office bags, delivery bags and handbags, customised with your branding.",
+      "Browse corporate gift bags, laptop bags, office bags, delivery bags and handbags, plus jute bags made to order. Custom branding on bulk orders across India.",
   },
 ];
 
