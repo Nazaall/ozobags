@@ -1,81 +1,33 @@
-# Welcome to your Lovable project
+# OZO Bags website
 
-## Project info
+The code behind [ozobags.com](https://ozobags.com): the OZO Bags manufacturer site, with a home page and a B2B catalogue page.
 
-**URL**: https://lovable.dev/projects/9d36d2d4-f9bb-4136-b03d-f8bfcc43cf88
+Built with Vite, React, TypeScript, Tailwind CSS and shadcn/ui. The project started in Lovable.
 
-## How can I edit this code?
+## Pages
 
-There are several ways of editing your application.
+- `/`: home page (hero, corporate gifting, manufacturing, products, clients, contact)
+- `/catalogue/`: B2B catalogue, built from the photo folders in `catalogue/` (see `catalogue/README.md`)
 
-**Use Lovable**
+Both pages are prerendered at build time, so the built HTML carries real text, titles and canonical tags.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/9d36d2d4-f9bb-4136-b03d-f8bfcc43cf88) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Work on it locally
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## How it gets to the live site
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+1. Push to `main`.
+2. The **Build site** GitHub Action (`.github/workflows/build-site.yml`) builds the site and commits the result into `site/`. The hosting server can't build it itself, because it runs out of memory running Vite.
+3. cPanel's deploy (`.cpanel.yml`) copies `site/` into `public_html`, leaving `.well-known`, `.htaccess` and `cgi-bin` on the server untouched.
 
-**Use GitHub Codespaces**
+Don't edit `site/` by hand: the next build replaces it.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Other files
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How do I add bags to the catalogue?
-
-Upload photos into the `catalogue/` folder (one subfolder per category). See
-[catalogue/README.md](catalogue/README.md), then deploy as below.
-
-## How do I deploy to ozobags.com?
-
-The site is hosted on cPanel and deployed from this repo.
-
-1. Push your change to `main` (or edit a file on github.com).
-2. Wait for the **Build site** workflow under the repo's **Actions** tab to finish
-   (about a minute). It builds the site and commits the result into `site/`.
-3. In cPanel, open **Git Version Control → Manage → Pull or Deploy**, click
-   **Update from Remote**, then **Deploy HEAD Commit**.
-
-The deploy (`.cpanel.yml`) copies `site/` into `public_html`. Do not edit `site/`
-by hand; it is rebuilt on every push. Do not change files directly in
-`public_html` either: the next deploy replaces them. Put images and other files in
-`public/` or `src/assets/` instead.
+- `public/sitemap.xml` and `public/robots.txt`: update the sitemap when a new page is added.
+- `public/google*.html` and `public/openai-business-profile-*.html`: site ownership checks for Google and ChatGPT. Keep them.
+- The contact form sends through EmailJS (`src/components/Contact.tsx`).
