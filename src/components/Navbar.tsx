@@ -15,7 +15,7 @@ export const Navbar = () => {
     { label: "Corporate Gifting", href: "/#corporate-gifting" },
     { label: "Manufacturing", href: "/#manufacturing" },
     { label: "Shop Single Bags", href: "https://ozobag.com/" },
-    { label: "Catalogue", href: "/catalogue/" },
+    { label: "B2B Catalogue", href: "/catalogue/" },
     { label: "Clients", href: "/#clients" },
     { label: "Contact Us", href: "/#contact" },
   ];
